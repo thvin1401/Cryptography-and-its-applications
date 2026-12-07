@@ -3,27 +3,45 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "crypto-app"
+name = "sshare"
 version = "0.1.0"
-description = "A Python application for cryptography"
+description = "sshare: end-to-end encrypted, crypto-agile file sharing (CLI + FastAPI)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "cryptography>=50.0.2,<51",
+    "cryptography>=51.0,<52",
+    "pyyaml>=6.0",
+    # client
+    "typer>=0.29",
+    "httpx2>=2.18",
+    # server
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.55",
+    "sqlalchemy>=2.1",
+    "psycopg[binary]>=3.3",
+    "pydantic>=2.14",
+    "python-multipart>=0.0.34",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.3",
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
     "ruff>=0.14",
 ]
+
+[project.scripts]
+sshare = "sshare.client.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
+markers = [
+    "integration: needs PostgreSQL from docker compose",
+]
 
 [tool.ruff]
 line-length = 88

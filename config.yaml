@@ -1,0 +1,18 @@
+# sshare configuration (spec 3.7). Suite is chosen here, never hard-coded.
+# When decrypting, the suite is read from the envelope, not from this file.
+crypto:
+  default_suite: X25519-HKDF-SHA256-AES256GCM
+  chunk_size: 65536
+  password_kdf:
+    name: scrypt
+    n: 32768   # 2^15
+    r: 8
+    p: 1
+  escrow_public_key: null
+
+client:
+  server_url: http://127.0.0.1:8000
+  home: ~/.sshare        # local keys, known_keys.json
+
+server:
+  database_url_env: SSHARE_DATABASE_URL
