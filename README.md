@@ -38,7 +38,7 @@ tổng kết sau mỗi bước (đã làm gì, kiến thức gì) ở `docs/note
 | Bước | Nội dung | Trạng thái | Tổng kết |
 |---|---|---|---|
 | D1 | Interface, suite registry, config, phong bì | ✅ 15/12 | [docs/notes/D1.md](docs/notes/D1.md) |
-| D2 | AEAD, KDF, PasswordKDF; bọc `sk` bằng mật khẩu | ⏳ | |
+| D2 | AEAD, KDF, PasswordKDF; bọc `sk` bằng mật khẩu | ⏳ đang làm ([hướng dẫn](docs/steps/D2.md)) | |
 | D3 | Mã hóa chunk (STREAM) | | |
 | D4 | KEM auth mode, wrap/unwrap, fingerprint/pinning | | |
 | D5 | CLI cục bộ | | |
