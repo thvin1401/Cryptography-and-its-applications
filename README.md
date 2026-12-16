@@ -30,3 +30,19 @@ uvicorn sshare.server.main:app --reload   # http://127.0.0.1:8000/health
 pytest -q
 ruff check src tests && ruff format --check src tests
 ```
+
+## Tiến độ
+Mỗi bước làm trên nhánh `dN-...`, review xong thì gộp vào `main`. Hướng dẫn từng bước ở `docs/steps/`,
+tổng kết sau mỗi bước (đã làm gì, kiến thức gì) ở `docs/notes/`.
+
+| Bước | Nội dung | Trạng thái | Tổng kết |
+|---|---|---|---|
+| D1 | Interface, suite registry, config, phong bì | ✅ 15/12 | [docs/notes/D1.md](docs/notes/D1.md) |
+| D2 | AEAD, KDF, PasswordKDF; bọc `sk` bằng mật khẩu | ⏳ | |
+| D3 | Mã hóa chunk (STREAM) | | |
+| D4 | KEM auth mode, wrap/unwrap, fingerprint/pinning | | |
+| D5 | CLI cục bộ | | |
+| D6–D7 | FastAPI + PostgreSQL | | |
+| D8 | share / revoke / rotate / escrow | | |
+| D9 | attacks/ + benchmark + inventory | | |
+| D10 | Báo cáo, demo | | |
